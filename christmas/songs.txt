@@ -1,7 +1,0 @@
-# Songs for the 2026 card. One song per line:  file name | title shown | credit
-# The files live in the "music" folder. A song whose file is missing is skipped.
-# The first line is the song that plays first. Remove a line to drop a song from this card.
-wonderful_christmastime.mp3 | Wonderful Christmastime | Paul McCartney
-this_time_of_the_year.mp3 | This Time of the Year | Brook Benton
-snow_globe.mp3 | Snow Globe | Moire
-on_the_snow.mp3 | On the Snow | Ra
