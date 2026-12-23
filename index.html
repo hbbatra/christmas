@@ -63,7 +63,7 @@ body:not(.flying) #sky{display:none} /* Santa's sky is only there while he flies
   text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.6)}
 /* cover */
 /* the cover uses the whole screen, whatever its shape: more roof and sky above, more yard below, more wall at the sides */
-#cover{position:fixed;inset:0;container-type:inline-size;cursor:pointer;z-index:20;overflow:hidden;touch-action:none;background:#1a0d08 url(porch_blur.jpg?v=4) center/cover}
+#cover{position:fixed;inset:0;container-type:inline-size;cursor:pointer;z-index:20;overflow:hidden;touch-action:none;background:#1a0d08 url(porch_blur.jpg?v=6) center/cover}
 #cover.ready,#cover.open{background:none}#cover.open{pointer-events:none}#cover.gone{visibility:hidden}
 /* the whole porch (door, lights, snow, the walk inside) is drawn on this one screen-sized canvas: enlarging it as page layers overloaded iPads */
 #cvScene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -565,22 +565,23 @@ function startIntro(ms){if(!canFade)ac(); introOn=true;coverT=performance.now();
 const DX=763.6, DY=206.7, DW=391.6, DH=707.4, WCX=960.5, WCY=409; // the door and the middle of its wreath, on a 1920x1080 picture
 const WREATH=(()=>{const a=[];for(let i=0;i<60;i++){const an=(i+rnd(i,21)*.8)/60*6.283,rr=88+rnd(i,22)*52;a.push({x:WCX+Math.cos(an)*rr,y:WCY+Math.sin(an)*rr,ph:rnd(i,23)*6.283,sp:.9+rnd(i,24)*1.5,s:.6+.4*rnd(i,25),g:rnd(i,26)<.72,on:.45+.9*i/60});}return a;})();
 const PATHL=[[334,680,34,0],[381,722,30,2.1],[278,770,46,4.4],[770,722,30,1.2],[817,680,34,3.3],[874,770,46,5.5]];   // the lanterns, on the lodge picture
+const ROOF=[[566,113],[583,117],[555,130],[597,132],[541,142],[612,146],[526,158],[628,160],[510,172],[641,174],[494,183],[655,189],[477,199],[670,203],[465,216],[687,217],[450,231],[701,232],[431,243],[716,246],[416,258],[732,260],[401,272],[747,276],[387,290],[763,290],[369,303],[778,305],[357,319],[792,320],[339,332],[809,335],[323,348],[824,350],[307,363],[839,365],[292,378],[859,378],[276,394],[261,408],[890,408]].map((p,i)=>({x:p[0],y:p[1],ph:rnd(i,41)*6.283,sp:.7+rnd(i,42)*1.3}));   // the string of lights along the roof
 const FLAKES=Array.from({length:90},(_,i)=>({x:rnd(i,31),y:rnd(i,32),v:.022+.04*rnd(i,33),s:.8+2.4*Math.pow(rnd(i,34),2),d:rnd(i,35)*6.283,a:.35+.5*rnd(i,36)}));
 const PORCH=[[240.0,740.7],[954.3,116.0],[319.2,296.3],[366.3,670.6],[565.0,159.6],[625.8,189.5],[1739.7,784.3],[1595.0,647.7],[1591.6,307.8],[1573.2,691.3],[421.4,754.4],[1164.4,149.3],[597.1,179.1],[454.7,194.1],[318.1,523.6],[924.4,106.8],[252.6,658.0],[1487.1,194.1],[298.6,633.9],[999.0,118.3],[365.2,721.1],[591.4,147.0],[358.3,571.9],[697.0,180.3],[1251.7,107.9],[1356.2,161.9],[1628.3,760.2],[325.0,333.0],[477.7,784.3],[277.9,759.0],[1440.0,769.4],[1614.5,554.6],[977.2,81.5],[733.8,157.3],[1140.3,122.9],[260.7,631.6],[1562.9,299.7],[1500.9,618.9],[1130.0,87.3],[1327.5,148.1],[221.6,779.7],[1098.9,104.5],[1649.0,662.6],[392.7,681.0],[1233.3,191.8],[190.6,712.0],[1449.2,194.1],[390.4,745.3],[1537.6,692.4],[1535.3,662.6],[1580.1,587.9],[313.5,706.2],[350.2,629.3],[467.4,746.4],[375.5,643.1],[423.7,663.7],[330.7,606.3],[1565.2,508.7],[378.9,547.8],[867.0,135.5],[1303.3,203.3],[1598.5,708.5],[677.5,151.6],[912.9,58.6],[1700.7,721.1],[1040.4,135.5],[1622.6,232.0],[846.3,99.9],[441.0,612.1],[300.9,472.0],[353.7,213.6],[756.7,118.3],[818.8,80.4],[133.2,774.0],[1159.8,80.4],[663.7,211.3],[1417.0,175.7],[334.2,441.0],[1668.5,731.5],[1180.5,126.3],[1467.6,764.8],[351.4,522.5],[326.1,651.1],[1676.6,683.3],[1655.9,780.9],[1684.6,629.3],[1570.9,221.6],[491.5,203.3],[222.8,650.0],[1646.7,535.1],[850.9,57.4],[408.8,722.3],[1543.3,760.2],[1015.1,70.0],[1592.7,274.4],[1095.5,76.9],[382.4,248.0],[1066.8,41.3],[260.7,563.8],[165.4,792.3],[1529.6,616.7],[1505.5,228.5],[1483.6,706.2],[248.0,685.6],[1596.2,498.4],[1544.5,566.1],[273.3,589.1],[1627.2,591.4],[945.1,47.1],[569.6,128.6],[1358.5,198.7],[1537.6,722.3],[1286.1,181.4],[1045.0,64.3],[164.2,743.0],[1475.6,666.0],[1544.5,532.8],[329.6,368.6],[199.8,669.5],[1511.2,173.4],[1422.8,207.8],[615.5,218.2],[1676.6,586.8],[810.7,47.1],[252.6,783.2],[562.7,205.6],[213.6,732.6],[1079.4,129.8],[1559.4,263.0],[328.4,496.1],[1234.4,149.3],[879.6,106.8],[453.6,163.1],[320.4,220.5],[1467.6,730.3],[1295.3,140.1],[290.5,517.9],[1435.4,689.0],[1575.5,459.3],[516.7,787.8],[1581.2,375.5],[1614.5,364.0],[770.5,152.7],[1444.6,159.6],[497.2,764.8],[1719.0,754.4],[311.2,410.0],[536.3,148.1],[503.0,168.8],[1550.2,183.7]].map(([x,y],i)=>({x,y,ph:rnd(i,41)*6.283,sp:.7+rnd(i,42)*1.3,s:.7+.5*rnd(i,43)})); // the garland and tree lights in the porch picture
 const CALM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const porchImg=new Image(), doorImg=new Image();porchImg.src="porch.webp?v=5";
-const lodgeImg=new Image();lodgeImg.src="lodge.jpg?v=2";   // the whole lodge, seen from the end of the path
+const lodgeImg=new Image();lodgeImg.src="lodge.jpg?v=4";   // the whole lodge, seen from the end of the path
 const ready=i=>i.complete&&i.naturalWidth>0;doorImg.src="door.webp?v=4";
 const doorCv=document.createElement("canvas");   // the door with its wreath lights, before it is swung
 const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
 let openAt=0, lastCover=0;
 // the lodge picture in the same units as the close-up of the door (1920x1080), so that the two line up; LQ: its size compared with the close-up
-const LQ=0.20150, LX=-3234.8, LY=-4131.5, LW=8396.9, LH=6769.2, WALK0=.5, WALK=3.6;   // the walk up the path starts after WALK0 seconds and takes WALK seconds
+const LQ=0.20152, LX=-3234.5, LY=-4131.2, LW=8396.1, LH=6768.5, WALK0=.5, WALK=3.6;   // the walk up the path starts after WALK0 seconds and takes WALK seconds
 // where the camera stands: k is the scale, (ox,oy) where the close-up's corner is on the screen, u goes from 0 (whole lodge) to 1 (at the door)
 function camera(w,h,gt){
   const k1=Math.min(w/1920,h/1080),x1=w/2-960*k1,y1=(h-1080*k1)/2;
-  const f=Math.min(Math.max(w/1152,h/864),w/630,h/745),vis=h/f;                 // as large as it goes with the roof, the path and both ends of the big gable in view
-  const top=vis<864?Math.max(0,Math.min(864-vis,45-(vis-745)/2)):-(vis-864)*.62, k0=f*LQ, x0=w/2-960*k0, y0=(502.5-top)*f;
+  const f=Math.min(Math.max(w/1152,h/864),w/960,h/745),vis=h/f;                 // as large as it goes with the whole roof and the path in view
+  const top=vis<864?Math.max(0,Math.min(864-vis,45-(vis-745)/2)):-(vis-864-Math.min(160,(vis-864)*.38)), k0=f*LQ, x0=w/2-960*k0, y0=(502.5-top)*f;
   const u=opened?1:clamp((gt-WALK0)/WALK), e=u*u*(3-2*u), k=k0*Math.pow(k1/k0,e), a=(k-k0)/(k1-k0);
   return {k,ox:x0+(x1-x0)*a,oy:y0+(y1-y0)*a,near:opened?1:clamp((k/k0-1.15)/.9),k1};}
 function glow(x,cx,cy,rx,ry,stops,al){if(al<=0)return;x.save();x.translate(cx,cy);x.scale(1,ry/rx);const g=x.createRadialGradient(0,0,0,0,0,rx);for(const[o,c]of stops)g.addColorStop(o,c);x.globalAlpha=al;x.fillStyle=g;x.fillRect(-rx,-rx,2*rx,2*rx);x.restore();}
@@ -604,7 +605,7 @@ function drawCover(now){const c=$("cvScene");
   c.style.opacity=ot<2.7?1:1-clamp((ot-2.7)/.8);
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation="source-over";x.clearRect(0,0,w,h);
   x.setTransform(k*z,0,0,k*z,ox+960*k*(1-z),oy+561.6*k*(1-z));
-  x.drawImage(lodgeImg,LX,LY,LW,LH);if(p>0)x.clearRect(DX+1,DY+1,DW-2,DH-2);       // from here on everything is in 1920x1080 picture units
+  x.fillStyle="#020916";if(oy+LY*k>0)x.fillRect(LX,LY-9000,LW,9010);x.drawImage(lodgeImg,LX,LY,LW,LH);if(p>0)x.clearRect(DX+1,DY+1,DW-2,DH-2);       // from here on everything is in 1920x1080 picture units
   if(p>0){const a=.5*(1-p);if(a>0){x.fillStyle="rgba(18,8,6,"+a.toFixed(3)+")";x.fillRect(DX,DY,DW,DH);}       // the doorway, dark at first
     for(const[x0,x1]of[[DX,DX+34],[DX+DW,DX+DW-34]]){const g=x.createLinearGradient(x0,0,x1,0);g.addColorStop(0,"rgba(0,0,0,.5)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(Math.min(x0,x1),DY,34,DH);}}
   x.globalAlpha=near;if(near>0)drawDoor(Math.max(0,gw),p,k*Math.min(z,2));
@@ -619,6 +620,7 @@ function drawCover(now){const c=$("cvScene");
   const gl=coverT<0?.8:Math.min(1,.8+Math.max(0,gt-.2)*.4);
   for(const b of PORCH){const f=Math.pow(.5+.5*Math.sin(s*b.sp*2+b.ph),2),r=(9+15*f)*b.s;x.globalAlpha=gl*(.25+.75*f);x.drawImage(SPR_GOLD,b.x-r,b.y-r,r*2,r*2);}
   x.globalCompositeOperation="source-over";
+  if(z<1.6&&!CALM){x.globalCompositeOperation="lighter";for(const b of ROOF){const f=Math.pow(.5+.5*Math.sin(s*b.sp*2+b.ph),2),q=(4+6*f)/LQ;x.globalAlpha=.25+.6*f;x.drawImage(SPR_GOLD,(b.x-381.8)/LQ-q,(b.y-502.5)/LQ-q,q*2,q*2);}x.globalAlpha=1;x.globalCompositeOperation="source-over";}
   // the lanterns along the path flicker
   if(z<2){x.globalCompositeOperation="lighter";for(const[lx,ly,lr,ph]of PATHL)glow(x,(lx-381.8)/LQ,(ly-502.5)/LQ,lr/LQ,lr/LQ,[[0,"rgba(255,190,100,.55)"],[.3,"rgba(255,160,70,.16)"],[1,"rgba(255,140,50,0)"]],CALM?.6:.55+.2*Math.sin(s*5.3+ph)+.15*Math.sin(s*8.9+ph*2.3));x.globalCompositeOperation="source-over";}
   // snow falls in front of everything
