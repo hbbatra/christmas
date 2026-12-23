@@ -199,7 +199,7 @@ let tryBase=0, badSongs=0;
 function songUrl(){return MUSIC[tryBase]+encodeURIComponent(SONGS[songIdx].file);}
 function loadSong(i){if(!SONGS[i])return;songIdx=i;tryBase=musicBase;audio.src=songUrl();audio.load();sel.value=i;setCredits();save();}
 let rewind=false; // set by Replay: the song starts over with the card
-const startAudio=()=>{if(rewind){rewind=false;audio.volume=0;try{audio.currentTime=0;}catch(e){}}const p=audio.play();if(p&&p.catch)p.catch(()=>{});};
+const startAudio=()=>{if(rewind){rewind=false;setLevel(0);try{audio.currentTime=0;}catch(e){}}const p=audio.play();if(p&&p.catch)p.catch(()=>{});};
 audio.addEventListener("loadeddata",()=>{musicBase=tryBase;badSongs=0;});
 audio.addEventListener("error",()=>{if(!SONGS[songIdx])return;const go=musicOn&&(opened||introOn);
   if(tryBase<MUSIC.length-1){tryBase++;audio.src=songUrl();audio.load();if(go)startAudio();}
@@ -220,9 +220,17 @@ fetch("songs.txt",{cache:"no-cache"}).then(r=>r.ok?r.text():"").then(async t=>{
   if(musicOn&&opened)playMusic();
 }).catch(()=>{});
 const canFade=(()=>{const a=new Audio();a.volume=0.5;return a.volume===0.5;})();   // iPhones ignore volume set by a page
-function playMusic(ms){if(!musicOn||!SONGS.length)return;clearTimeout(swapT);if(audio.paused)audio.volume=0;startAudio();fadeVol(0.7,ms||1500);}
-let fadeT,swapT;function fadeVol(to,ms){clearInterval(fadeT);if(!canFade){if(to===0)audio.pause();return;}
-  const from=audio.volume,st=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-st)/ms);audio.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);if(to===0)audio.pause();}},40);}
+function playMusic(ms){if(!musicOn||!SONGS.length)return;clearTimeout(swapT);if(mixGain)ac();if(audio.paused)setLevel(0);startAudio();fadeVol(0.7,ms||1500);}
+// iPhones: the page cannot set the volume, so from the first fade on the song runs through a small mixer that can.
+// Until then (and on phones where the mixer is not available) the song simply plays as usual.
+let mixGain=null;
+function mixer(make){if(canFade||mixGain||!make||!navigator.audioSession)return mixGain;const a=ac();if(!a||a.state!=="running")return null;
+  try{navigator.audioSession.type="playback";const s=a.createMediaElementSource(audio),g=a.createGain();s.connect(g);g.connect(a.destination);mixGain=g;}catch(e){}return mixGain;}
+function setLevel(v){if(mixGain)mixGain.gain.value=Math.min(1,v/0.7);else audio.volume=v;}
+function level(){return mixGain?mixGain.gain.value*0.7:audio.volume;}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&mixGain)ac();});
+let fadeT,swapT;function fadeVol(to,ms){clearInterval(fadeT);if(!canFade&&!mixer(to===0)){if(to===0)audio.pause();return;}
+  const from=level(),st=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-st)/ms);setLevel(from+(to-from)*k);if(k>=1){clearInterval(fadeT);if(to===0)audio.pause();}},40);}
 const FADE=1600;
 sel.addEventListener("change",()=>{const i=+sel.value;clearTimeout(swapT);
   const swap=()=>{clearInterval(fadeT);audio.pause();loadSong(i);if(musicOn&&opened&&performance.now()>quietUntil)playMusic();};
@@ -552,7 +560,7 @@ function anyTap(e){if(opened)return;if(e.target.closest&&(e.target.closest("#rot
   startIntro(wentFull?5200:3100);}
 // cover intro: the lanterns brighten and the wreath lights come on, then the door opens and the view moves inside
 let introOn=false, coverT=-1, introTimer;
-function startIntro(ms){introOn=true;coverT=performance.now();$("tap").classList.add("gone");cover.classList.add("warm");playMusic();clearTimeout(introTimer);introTimer=setTimeout(openCard,ms);}
+function startIntro(ms){if(!canFade)ac(); introOn=true;coverT=performance.now();$("tap").classList.add("gone");cover.classList.add("warm");playMusic();clearTimeout(introTimer);introTimer=setTimeout(openCard,ms);}
 const DX=763.6, DY=206.7, DW=391.6, DH=707.4, WCX=960.5, WCY=409; // the door and the middle of its wreath, on a 1920x1080 picture
 const WREATH=(()=>{const a=[];for(let i=0;i<60;i++){const an=(i+rnd(i,21)*.8)/60*6.283,rr=88+rnd(i,22)*52;a.push({x:WCX+Math.cos(an)*rr,y:WCY+Math.sin(an)*rr,ph:rnd(i,23)*6.283,sp:.9+rnd(i,24)*1.5,s:.6+.4*rnd(i,25),g:rnd(i,26)<.72,on:.45+.9*i/60});}return a;})();
 const FLAKES=Array.from({length:90},(_,i)=>({x:rnd(i,31),y:rnd(i,32),v:.022+.04*rnd(i,33),s:.8+2.4*Math.pow(rnd(i,34),2),d:rnd(i,35)*6.283,a:.35+.5*rnd(i,36)}));
