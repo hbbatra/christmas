@@ -20,10 +20,11 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;touch-action:manipulation;background:#120a0c;color:#f3e6c8;font-family:Georgia,"Times New Roman",serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 body{display:flex;align-items:center;justify-content:center;background:transparent}
-#bgRoom,#bgCover{position:fixed;inset:-40px;z-index:-1;pointer-events:none;background-position:center;background-size:cover;filter:blur(18px)}
-#bgRoom{background-image:url(back.jpg?v=1);filter:blur(22px) brightness(.6)}
-#bgCover{background-image:url(porch_blur.jpg?v=3);transition:opacity 2.4s ease 1s}
+#bgRoom,#bgCover{position:fixed;inset:-40px;z-index:-1;pointer-events:none;background-position:center;background-size:cover} /* already blurred, so the page does not have to blur them live */
+#bgRoom{background-image:url(data:image/jpeg;base64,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)}
+#bgCover{background-image:url(data:image/jpeg;base64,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);transition:opacity 2.4s ease 1s}
 body.opened #bgCover{opacity:0}
+body:not(.opened):not(.near) #inner{visibility:hidden} /* the room is not drawn while the door is shut */
 #wrap{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;container-type:inline-size;--ct:0px;--cb:0px}
 #wrap.fill{position:fixed;aspect-ratio:auto}
 #wrap.fill #stage{border-radius:0;box-shadow:none}
@@ -42,7 +43,7 @@ body.opened #bgCover{opacity:0}
 #sky canvas{position:absolute;inset:0;width:100%;height:100%;filter:blur(.4px)}
 /* one full picture per look; only the hats and the hair they press down differ between them */
 .look{position:absolute;inset:0;background-size:100% 100%;opacity:0;pointer-events:none}.look.on{opacity:1}
-.look[data-l=none]{background-image:url(us.webp?v=c)}.look[data-l=santa]{background-image:url(us_santa.webp?v=c)}.look[data-l=elf]{background-image:url(us_elf.webp?v=c)}.look[data-l=antlers]{background-image:url(us_antlers.webp?v=c)}
+.look[data-l=none]{background-image:url(us.webp?v=c)}.look img{position:absolute;inset:0;width:100%;height:100%}
 #hats{position:absolute;inset:0;pointer-events:none}
 #hats img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:translateY(-7%)}
 #hats.up img{transition:transform .7s cubic-bezier(.4,0,.7,1),opacity .35s ease}#hats.on img{opacity:1;transform:none}
@@ -60,29 +61,10 @@ body.opened #bgCover{opacity:0}
 #greeting .l2{font-family:"Great Vibes",cursive;font-size:2.8cqw;color:#fbe9bd;margin-top:.15em;
   text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.6)}
 /* cover */
-#cover{position:absolute;left:0;right:0;top:var(--ct);bottom:var(--cb);cursor:pointer;z-index:20;overflow:hidden;touch-action:none}
-#cover.open{pointer-events:none;visibility:hidden;transition:visibility 0s 3.9s}
-/* the porch keeps the card's 16:9 shape; on wide phones all of it stays in view and the wall simply carries on to the sides (mirrored) */
-#cvArt{position:absolute;top:0;height:100%;left:50%;aspect-ratio:16/9;transform:translateX(-50%);transform-origin:50% 52%;perspective:1500px;perspective-origin:58% 50%;will-change:transform}
-#cover.open #cvArt{transform:translateX(-50%) scale(6.6);opacity:0;transition:transform 2.5s cubic-bezier(.6,.02,.55,1) 1.15s,opacity .8s ease 2.6s}
-#porch{position:absolute;inset:0;background:url(porch.webp?v=3) 0 0/100% 100%}
-#porch::before,#porch::after{content:"";position:absolute;top:0;width:100%;height:100%;background:inherit;transform:scaleX(-1)}#porch::before{right:99.8%}#porch::after{left:99.8%}
-/* night first: porch and door are dim until the card is tapped */
-#porch,#door{filter:brightness(.6) saturate(.92)}#cover.warm #porch,#cover.warm #door,#cover.open #porch,#cover.open #door{filter:none}
-#cover.warm:not(.open) #porch,#cover.warm:not(.open) #door{transition:filter 1.3s ease}
-#jamb,#door{position:absolute;left:39.7727%;top:19.1286%;width:20.3947%;height:65.4623%}
-#jamb{box-shadow:inset 0 0 2.2cqw rgba(0,0,0,.75);background:rgba(18,8,6,.45)}#cover.open #jamb{background:transparent;transition:background 1.4s ease .2s}
-#door{transform-origin:0 50%;background:url(door.webp?v=2) 0 0/100% 100%}
-#door::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.75));opacity:0}
-#cover.open #door{transform:rotateY(82deg);transition:transform 2s cubic-bezier(.45,.02,.35,1)}#cover.open #door::after{opacity:.75;transition:opacity 1.8s ease}
-#door canvas{position:absolute;left:-20%;top:-10%;width:140%;height:120%;pointer-events:none;mix-blend-mode:screen}
-#cvSnow{position:absolute;top:0;left:-15%;width:130%;height:100%;pointer-events:none}
-/* lanterns: dim until the card is tapped */
-#lamps{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.0;transition:opacity 1.1s ease;
-  background:radial-gradient(circle at 33.35% 34%,rgba(255,236,190,.8) 0,rgba(255,190,96,.4) 2.2%,rgba(255,150,56,.18) 8%,rgba(255,130,40,.07) 18%,transparent 28%),radial-gradient(circle at 66.75% 34%,rgba(255,236,190,.8) 0,rgba(255,190,96,.4) 2.2%,rgba(255,150,56,.18) 8%,rgba(255,130,40,.07) 18%,transparent 28%),radial-gradient(ellipse 13% 26% at 17.4% 40%,rgba(255,180,80,.34),transparent),radial-gradient(ellipse 13% 26% at 83% 40%,rgba(255,180,80,.34),transparent)}
-#cover.warm #lamps,#cover.open #lamps{opacity:1}
-/* firelight from inside falls on the step as the door opens */
-#spill{position:absolute;left:30%;right:30%;top:85%;height:14%;pointer-events:none;mix-blend-mode:screen;opacity:0;background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(255,190,110,.75),transparent)}#cover.open #spill{opacity:1;transition:opacity 1.3s ease .35s}
+#cover{position:absolute;left:0;right:0;top:var(--ct);bottom:var(--cb);cursor:pointer;z-index:20;overflow:hidden;touch-action:none;background:#1a0d08 url(porch_blur.jpg?v=3) center/cover}
+#cover.ready,#cover.open{background:none}#cover.open{pointer-events:none}#cover.gone{visibility:hidden}
+/* the whole porch (door, lights, snow, the walk inside) is drawn on this one screen-sized canvas: enlarging it as page layers overloaded iPads */
+#cvScene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #tap.gone{opacity:0;animation:none;transition:opacity .4s}
 #tap{position:absolute;right:2%;bottom:3%;transform-origin:100% 100%;padding:.5em 1.3em .5em 1em;border-radius:999px;display:flex;align-items:center;gap:.6em;pointer-events:none;
   background:rgba(40,8,14,.72);border:2px solid rgba(246,217,142,.8);color:#f6d98e;font-size:max(13px,1.8cqw);letter-spacing:.03em;
@@ -156,7 +138,7 @@ select.btn option{background:#2a0e14;color:#f6e7c6}
       <div id="fam" class="layer pop"><div class="look on" data-l="none"></div><div class="look" data-l="santa"></div><div class="look" data-l="elf"></div><div class="look" data-l="antlers"></div><div id="hats"></div></div>
       <div id="greeting"><div class="l1"><span class="w">Merry Christmas</span></div><div class="l2"><span class="w">and a Happy New Year</span></div><i id="nib"></i></div>
     </div>
-    <div id="cover" role="button" aria-label="Open the card"><div id="cvArt"><div id="jamb"></div><div id="door"><canvas id="cvCv"></canvas></div><div id="porch"></div><div id="lamps"></div><div id="spill"></div><canvas id="cvSnow"></canvas></div><div id="tap"><span class="ring"></span>Tap anywhere to come in</div></div>
+    <div id="cover" role="button" aria-label="Open the card"><canvas id="cvScene"></canvas><div id="tap"><span class="ring"></span>Tap anywhere to come in</div></div>
   </div>
   <div id="controls">
     <button class="btn" id="replayBtn">&#8635; Replay</button>
@@ -270,6 +252,7 @@ const sets=[
 function resize(){{const r=$("sky"),c=$("skyCv");const w=Math.round(r.clientWidth*DPR),h=Math.round(r.clientHeight*DPR);if(c.width!==w||c.height!==h){c.width=w;c.height=h;}}for(const s of sets){const el=s.cv.parentElement;const w=Math.max(1,Math.round(el.clientWidth*DPR)),h=Math.max(1,Math.round(el.clientHeight*DPR));if(s.cv.width!==w||s.cv.height!==h){s.cv.width=w;s.cv.height=h;}}}
 let lightLevel=0;
 function draw(t){
+  if(!opened){lightLevel=0;drawCover(performance.now());requestAnimationFrame(draw);return;}
   t/=1000; lightLevel+=((opened?1:0)-lightLevel)*0.12;
   const cw=$("wrap").clientWidth, mob=Math.max(0,Math.min(1,(1200-cw)/700)); // 0 on big screens, 1 on phones
 
@@ -309,14 +292,15 @@ resize();requestAnimationFrame(draw);
 // --- hats: the hats drop in, and as they land the picture underneath changes to the one with the hair tucked in
 const LOOKS=["none","santa","elf","antlers"], LOOKNAME={none:"none",santa:"Santa",elf:"elf",antlers:"antlers"};
 const hatsEl=$("hats"); let hatMode=0, lookT=[];
-for(const l of LOOKS)if(l!=="none"){const im=new Image();im.src="hats/"+l+"_on.webp";}
-function showLook(l){for(const d of document.querySelectorAll(".look"))d.classList.toggle("on",d.dataset.l===l);}
-function renderHats(){const m=LOOKS[hatMode];lookT.forEach(clearTimeout);lookT=[];$("hatsBtn").textContent="Hats: "+LOOKNAME[m];
+function showLook(l,im){for(const d of document.querySelectorAll(".look")){const on=d.dataset.l===l;if(on&&im)d.replaceChildren(im);d.classList.toggle("on",on);if(!on&&d.dataset.l!=="none")d.replaceChildren();}}
+const loadPic=src=>{const im=new Image();im.alt="";im.src=src;return (im.decode?im.decode():new Promise(r=>{im.onload=r;})).catch(()=>{}).then(()=>im);};
+let lookId=0;
+function renderHats(){const m=LOOKS[hatMode],id=++lookId;lookT.forEach(clearTimeout);lookT=[];$("hatsBtn").textContent="Hats: "+LOOKNAME[m];
   hatsEl.className="";hatsEl.innerHTML="";showLook("none");
   if(m==="none")return;
-  hatsEl.innerHTML=`<img alt="" src="hats/${m}_on.webp">`;void hatsEl.offsetWidth;hatsEl.classList.add("up");
-  requestAnimationFrame(()=>hatsEl.classList.add("on"));
-  lookT.push(setTimeout(()=>showLook(m),690),setTimeout(()=>{hatsEl.className="";hatsEl.innerHTML="";},760));}
+  Promise.all([loadPic("hats/"+m+"_on.webp"),loadPic("us_"+m+".webp?v=c")]).then(([hat,pic])=>{if(id!==lookId)return;
+    hatsEl.replaceChildren(hat);void hatsEl.offsetWidth;hatsEl.classList.add("up");requestAnimationFrame(()=>hatsEl.classList.add("on"));
+    lookT.push(setTimeout(()=>showLook(m,pic),690),setTimeout(()=>{hatsEl.className="";hatsEl.innerHTML="";},780));});}
 $("hatsBtn").onclick=()=>{hatMode=(hatMode+1)%LOOKS.length;renderHats();};
 
 
@@ -552,7 +536,7 @@ function popAll(){timers.forEach(clearTimeout);timers=[];
   timers.push(setTimeout(()=>{$("controls").classList.add("show");$("credits").classList.add("show");},6400));
 }
 let openT=[];
-function openCard(){if(opened)return;opened=true;introOn=false;document.body.classList.add("opened");cover.classList.add("open");if(audio.paused)playMusic();loadBells();
+function openCard(){if(opened)return;opened=true;openAt=0;introOn=false;document.body.classList.add("opened");cover.classList.add("open");if(audio.paused)playMusic();loadBells();
   openT.push(setTimeout(()=>{$("controls").classList.add("show");$("credits").classList.add("show");},3300));inner.classList.add("lit");openT.push(setTimeout(()=>{if(opened)coverT=-1},3900),setTimeout(popAll,2900),setTimeout(resize,1400));}
 function anyTap(e){if(opened)return;if(e.target.closest&&(e.target.closest("#rotate")||e.target.closest("#controls")))return;
   if(e.type==="pointerup"&&e.pointerType==="mouse")return; if(introOn)return;
@@ -560,30 +544,55 @@ function anyTap(e){if(opened)return;if(e.target.closest&&(e.target.closest("#rot
   startIntro(wentFull?5200:3100);}
 // cover intro: the lanterns brighten and the wreath lights come on, then the door opens and the view moves inside
 let introOn=false, coverT=-1, introTimer;
-function startIntro(ms){if(!canFade)ac(); introOn=true;coverT=performance.now();$("tap").classList.add("gone");cover.classList.add("warm");playMusic();clearTimeout(introTimer);introTimer=setTimeout(openCard,ms);}
+function startIntro(ms){if(!canFade)ac(); introOn=true;coverT=performance.now();$("tap").classList.add("gone");cover.classList.add("warm");setTimeout(()=>{if(introOn)document.body.classList.add("near");},900);playMusic();clearTimeout(introTimer);introTimer=setTimeout(openCard,ms);}
 const DX=763.6, DY=206.7, DW=391.6, DH=707.4, WCX=960.5, WCY=409; // the door and the middle of its wreath, on a 1920x1080 picture
 const WREATH=(()=>{const a=[];for(let i=0;i<60;i++){const an=(i+rnd(i,21)*.8)/60*6.283,rr=88+rnd(i,22)*52;a.push({x:WCX+Math.cos(an)*rr,y:WCY+Math.sin(an)*rr,ph:rnd(i,23)*6.283,sp:.9+rnd(i,24)*1.5,s:.6+.4*rnd(i,25),g:rnd(i,26)<.72,on:.45+.9*i/60});}return a;})();
 const FLAKES=Array.from({length:90},(_,i)=>({x:rnd(i,31),y:rnd(i,32),v:.022+.04*rnd(i,33),s:.8+2.4*Math.pow(rnd(i,34),2),d:rnd(i,35)*6.283,a:.35+.5*rnd(i,36)}));
 const PORCH=[[240.0,740.7],[954.3,116.0],[319.2,296.3],[366.3,670.6],[565.0,159.6],[625.8,189.5],[1739.7,784.3],[1595.0,647.7],[1591.6,307.8],[1573.2,691.3],[421.4,754.4],[1164.4,149.3],[597.1,179.1],[454.7,194.1],[318.1,523.6],[924.4,106.8],[252.6,658.0],[1487.1,194.1],[298.6,633.9],[999.0,118.3],[365.2,721.1],[591.4,147.0],[358.3,571.9],[697.0,180.3],[1251.7,107.9],[1356.2,161.9],[1628.3,760.2],[325.0,333.0],[477.7,784.3],[277.9,759.0],[1440.0,769.4],[1614.5,554.6],[977.2,81.5],[733.8,157.3],[1140.3,122.9],[260.7,631.6],[1562.9,299.7],[1500.9,618.9],[1130.0,87.3],[1327.5,148.1],[221.6,779.7],[1098.9,104.5],[1649.0,662.6],[392.7,681.0],[1233.3,191.8],[190.6,712.0],[1449.2,194.1],[390.4,745.3],[1537.6,692.4],[1535.3,662.6],[1580.1,587.9],[313.5,706.2],[350.2,629.3],[467.4,746.4],[375.5,643.1],[423.7,663.7],[330.7,606.3],[1565.2,508.7],[378.9,547.8],[867.0,135.5],[1303.3,203.3],[1598.5,708.5],[677.5,151.6],[912.9,58.6],[1700.7,721.1],[1040.4,135.5],[1622.6,232.0],[846.3,99.9],[441.0,612.1],[300.9,472.0],[353.7,213.6],[756.7,118.3],[818.8,80.4],[133.2,774.0],[1159.8,80.4],[663.7,211.3],[1417.0,175.7],[334.2,441.0],[1668.5,731.5],[1180.5,126.3],[1467.6,764.8],[351.4,522.5],[326.1,651.1],[1676.6,683.3],[1655.9,780.9],[1684.6,629.3],[1570.9,221.6],[491.5,203.3],[222.8,650.0],[1646.7,535.1],[850.9,57.4],[408.8,722.3],[1543.3,760.2],[1015.1,70.0],[1592.7,274.4],[1095.5,76.9],[382.4,248.0],[1066.8,41.3],[260.7,563.8],[165.4,792.3],[1529.6,616.7],[1505.5,228.5],[1483.6,706.2],[248.0,685.6],[1596.2,498.4],[1544.5,566.1],[273.3,589.1],[1627.2,591.4],[945.1,47.1],[569.6,128.6],[1358.5,198.7],[1537.6,722.3],[1286.1,181.4],[1045.0,64.3],[164.2,743.0],[1475.6,666.0],[1544.5,532.8],[329.6,368.6],[199.8,669.5],[1511.2,173.4],[1422.8,207.8],[615.5,218.2],[1676.6,586.8],[810.7,47.1],[252.6,783.2],[562.7,205.6],[213.6,732.6],[1079.4,129.8],[1559.4,263.0],[328.4,496.1],[1234.4,149.3],[879.6,106.8],[453.6,163.1],[320.4,220.5],[1467.6,730.3],[1295.3,140.1],[290.5,517.9],[1435.4,689.0],[1575.5,459.3],[516.7,787.8],[1581.2,375.5],[1614.5,364.0],[770.5,152.7],[1444.6,159.6],[497.2,764.8],[1719.0,754.4],[311.2,410.0],[536.3,148.1],[503.0,168.8],[1550.2,183.7]].map(([x,y],i)=>({x,y,ph:rnd(i,41)*6.283,sp:.7+rnd(i,42)*1.3,s:.7+.5*rnd(i,43)})); // the garland and tree lights in the porch picture
 const CALM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-function drawCover(now){const c=$("cvCv"),sn=$("cvSnow");
-  if(opened&&coverT<0){for(const q of[c,sn])if(q.width>1)q.width=q.height=1;return;}
-  // snow falls in front of the porch
-  if(!CALM){const w=Math.round(sn.clientWidth*DPR),h=Math.round(sn.clientHeight*DPR);if(sn.width!==w||sn.height!==h){sn.width=w;sn.height=h;}
-    const x=sn.getContext("2d"),k=w/2496,s=now/1000;x.clearRect(0,0,w,h);
-    const gl=coverT<0?.22:Math.min(1,.22+Math.max(0,(now-coverT)/1000-.2)*.8);x.globalCompositeOperation="lighter";   // faint sparkle at first, full after the tap
-    for(const p of PORCH){const f=Math.pow(.5+.5*Math.sin(s*p.sp*2+p.ph),2),r=(9+15*f)*p.s*k;x.globalAlpha=gl*(.25+.75*f);x.drawImage(SPR_GOLD,(p.x+288)*k-r,p.y*k-r,r*2,r*2);}
-    x.globalCompositeOperation="source-over";x.fillStyle="#fff";
-    for(const f of FLAKES){const y=((f.y+s*f.v)%1.05)*h,px=(f.x+.012*Math.sin(s*.7+f.d))*w;x.globalAlpha=f.a;x.beginPath();x.arc(px,y,Math.max(.7,f.s*k*1.3),0,6.283);x.fill();}x.globalAlpha=1;}
-  if(coverT<0){if(c.width>1)c.width=c.height=1;return;}
-  // the wreath's lights, on a canvas a little larger than the door so the glow is not cut off; it swings with the door
-  const w=Math.round(c.clientWidth*DPR),h=Math.round(c.clientHeight*DPR);if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
-  const x=c.getContext("2d"),k=w/(DW*1.4),t=(now-coverT)/1000;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.setTransform(k,0,0,k,-(DX-DW*.2)*k,-(DY-DH*.1)*k);
-  const g=Math.max(0,Math.min(1,(t-.45)/1));x.globalCompositeOperation="lighter";
-  const ring=x.createRadialGradient(WCX,WCY,40,WCX,WCY,205);ring.addColorStop(0,"rgba(255,200,110,0)");ring.addColorStop(.42,"rgba(255,200,110,.13)");ring.addColorStop(1,"rgba(255,190,100,0)");
-  x.globalAlpha=g*(.9+.1*Math.sin(t*2.4));x.fillStyle=ring;x.fillRect(WCX-210,WCY-210,420,420);
-  for(const p of WREATH){const on=Math.max(0,Math.min(1,(t-p.on)/.25));if(!on)continue;const tw=.5+.5*Math.sin(t*p.sp*2+p.ph),f=tw*tw,r=(12+15*f)*p.s;x.globalAlpha=on*(.62+.38*f);x.drawImage(p.g?SPR_GOLD:SPR_WHITE,p.x-r,p.y-r,r*2,r*2);}
-  x.globalCompositeOperation="source-over";x.globalAlpha=1;x.setTransform(1,0,0,1,0,0);}
+const porchImg=new Image(), doorImg=new Image();porchImg.src="porch.webp?v=3";doorImg.src="door.webp?v=2";
+const doorCv=document.createElement("canvas");   // the door with its wreath lights, before it is swung
+const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
+let openAt=0, lastCover=0;
+function glow(x,cx,cy,rx,ry,stops,al){if(al<=0)return;x.save();x.translate(cx,cy);x.scale(1,ry/rx);const g=x.createRadialGradient(0,0,0,0,0,rx);for(const[o,c]of stops)g.addColorStop(o,c);x.globalAlpha=al;x.fillStyle=g;x.fillRect(-rx,-rx,2*rx,2*rx);x.restore();}
+function drawDoor(gt,p,k){const w=Math.round(Math.min(680,DW*k)),h=Math.round(w*DH/DW);if(doorCv.width!==w||doorCv.height!==h){doorCv.width=w;doorCv.height=h;}
+  const x=doorCv.getContext("2d"),q=w/DW;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation="source-over";x.drawImage(doorImg,0,0,w,h);
+  if(gt>0){x.setTransform(q,0,0,q,-DX*q,-DY*q);x.globalCompositeOperation="lighter";const g=clamp((gt-.45)/1);
+    glow(x,WCX,WCY,205,205,[[0,"rgba(255,200,110,0)"],[.42,"rgba(255,200,110,.13)"],[1,"rgba(255,190,100,0)"]],g);
+    for(const b of WREATH){const on=clamp((gt-b.on)/.25);if(!on)continue;const tw=.5+.5*Math.sin(gt*b.sp*2+b.ph),f=tw*tw,r=(12+15*f)*b.s;x.globalAlpha=on*(.62+.38*f);x.drawImage(b.g?SPR_GOLD:SPR_WHITE,b.x-r,b.y-r,r*2,r*2);}}
+  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation="source-over";
+  if(p>0){const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,"rgba(0,0,0,.26)");g.addColorStop(1,"rgba(0,0,0,.56)");x.globalAlpha=p;x.fillStyle=g;x.fillRect(0,0,w,h);x.globalAlpha=1;}}
+function drawCover(now){const c=$("cvScene");
+  if(opened&&!openAt)openAt=now;   // counted from the first frame shown, so a slow start skips nothing
+  const ot=opened?(now-openAt)/1000:-1;                      // seconds since the door started to open
+  if(ot>3.6||(opened&&CALM)){if(c.width>1){c.width=c.height=1;doorCv.width=doorCv.height=1;cover.classList.add("gone");}return;}
+  if(!porchImg.complete||!porchImg.naturalWidth||!doorImg.complete||!doorImg.naturalWidth)return;
+  if(!introOn&&!opened&&now-lastCover<30)return;lastCover=now;
+  const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;const sc=Math.min(DPR,Math.sqrt(2300000/(W*H))),w=Math.round(W*sc),h=Math.round(H*sc);
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h;}cover.classList.add("ready");
+  const x=c.getContext("2d"),k=h/1080,gt=coverT<0?0:(now-coverT)/1000,warm=opened?1:clamp(gt/1.2),s=now/1000;
+  const p=ot<0?0:ease(clamp(ot/2)), z=ot<1.1?1:Math.exp(Math.log(6.4)*ease(clamp((ot-1.1)/2.4)));   // door, and walking in
+  c.style.opacity=ot<2.7?1:1-clamp((ot-2.7)/.8);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation="source-over";x.clearRect(0,0,w,h);
+  x.setTransform(k*z,0,0,k*z,w/2-960*k*z,.52*h*(1-z));       // from here on everything is in 1920x1080 picture units
+  if(p>0){const a=.5*(1-p);if(a>0){x.fillStyle="rgba(18,8,6,"+a.toFixed(3)+")";x.fillRect(DX,DY,DW,DH);}       // the doorway, dark at first
+    for(const[x0,x1]of[[DX,DX+34],[DX+DW,DX+DW-34]]){const g=x.createLinearGradient(x0,0,x1,0);g.addColorStop(0,"rgba(0,0,0,.5)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(Math.min(x0,x1),DY,34,DH);}}
+  drawDoor(gt,p,k*Math.min(z,2));
+  if(p<=0)x.drawImage(doorCv,DX,DY,DW,DH);
+  else{const N=80,th=p*82*Math.PI/180,cs=Math.cos(th),sn=Math.sin(th),D=2250,ex=1114,ey=540,at=u=>{const m=D/(D+u*DW*sn);return[ex+(DX+u*DW*cs-ex)*m,ey+(DY-ey)*m,DH*m];};
+    for(let i=0;i<N;i++){const a=at(i/N),b=at((i+1)/N),m=at((i+.5)/N);x.drawImage(doorCv,i/N*doorCv.width,0,doorCv.width/N,doorCv.height,a[0],m[1],b[0]-a[0]+.7,m[2]);}}
+  x.drawImage(porchImg,0,0,1920,1080);
+  if(w/k>1921&&z<1.4){for(const m of[0,3840]){x.save();x.translate(m,0);x.scale(-1,1);x.drawImage(porchImg,0,0,1920,1080);x.restore();}}   // wide phones: the wall carries on, mirrored
+  if(warm<1){x.fillStyle="rgba(4,3,10,"+(.42*(1-warm)).toFixed(3)+")";x.fillRect(-1920,0,5760,1080);}         // night, until the card is tapped
+  x.globalCompositeOperation="lighter";
+  const LAMP=[[0,"rgba(255,226,170,.62)"],[.08,"rgba(255,185,95,.30)"],[.3,"rgba(255,150,56,.13)"],[.65,"rgba(255,130,40,.04)"],[1,"rgba(255,130,40,0)"]], PANE=[[0,"rgba(255,180,80,.26)"],[1,"rgba(255,170,70,0)"]];
+  if(warm>0){for(const lx of[640,1281])glow(x,lx,367,430,430,LAMP,warm);for(const lx of[334,1593])glow(x,lx,432,250,280,PANE,warm);}
+  if(p>0)glow(x,960,918,384,150,[[0,"rgba(255,190,110,.5)"],[1,"rgba(255,180,100,0)"]],p);
+  const gl=coverT<0?.22:Math.min(1,.22+Math.max(0,gt-.2)*.8);
+  for(const b of PORCH){const f=Math.pow(.5+.5*Math.sin(s*b.sp*2+b.ph),2),r=(9+15*f)*b.s;x.globalAlpha=gl*(.25+.75*f);x.drawImage(SPR_GOLD,b.x-r,b.y-r,r*2,r*2);}
+  x.globalCompositeOperation="source-over";
+  if(!CALM){const fw=Math.max(1920,w/k),fx=960-fw/2;x.fillStyle="#fff";for(const f of FLAKES){const y=((f.y+s*f.v)%1.05)*1080,px=fx+(f.x+.012*Math.sin(s*.7+f.d))*fw;x.globalAlpha=f.a;x.beginPath();x.arc(px,y,Math.max(.8/k,f.s*1.3),0,6.283);x.fill();}}
+  x.globalAlpha=1;}
 document.addEventListener("pointerup",anyTap);document.addEventListener("touchend",anyTap,{passive:true});document.addEventListener("click",anyTap);
 // full screen (phones): hides the browser bars so the card uses the whole landscape height
 const FSOK=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
@@ -596,7 +605,7 @@ cover.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")openCard();
 $("replayBtn").onclick=()=>{openT.forEach(clearTimeout);openT=[];clearTimeout(zoomT);autoOn=false;greeted=false;$("zoomBtn").disabled=true;if(zoomed)setZoom(false);timers.forEach(clearTimeout);writeId++;$("nib").style.opacity=0;
   for(const n of["sofa","lit","tree","pres","fam","feet","greeting"])$(n).classList.remove("up");inner.classList.remove("lit");
   $("controls").classList.remove("show");$("credits").classList.remove("show");
-  opened=false;introOn=false;coverT=-1;clearTimeout(introTimer);$("tap").classList.remove("gone");document.body.classList.remove("opened");santaT=-1;$("santaBtn").disabled=false;cover.classList.remove("open","warm");
+  opened=false;introOn=false;coverT=-1;clearTimeout(introTimer);$("tap").classList.remove("gone");document.body.classList.remove("opened","near");santaT=-1;$("santaBtn").disabled=false;cover.classList.remove("open","warm","gone");$("cvScene").style.opacity=1;
   rewind=true;setTimeout(()=>{if(musicOn&&!opened&&!introOn)fadeVol(0,600)},0);
 };
 let idleT;function wake(){for(const id of["controls","credits"])$(id).classList.remove("idle");clearTimeout(idleT);idleT=setTimeout(()=>{for(const id of["controls","credits"])$(id).classList.add("idle")},6000);}
