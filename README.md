@@ -1,5 +1,5 @@
-# Christmas
+# christmas
 
-Our 2026 Christmas card: https://hbbatra.github.io/christmas/
+Our 2026 pop-up Christmas card: https://hbbatra.github.io/christmas/
 
-Songs are listed in songs.txt. The song files go in the music folder.
+- Songs: put MP3 files in `music/` and list them in `songs.txt`
