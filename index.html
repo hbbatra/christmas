@@ -62,7 +62,8 @@ body:not(.flying) #sky{display:none} /* Santa's sky is only there while he flies
 #greeting .l2{font-family:"Great Vibes",cursive;font-size:2.8cqw;color:#fbe9bd;margin-top:.15em;
   text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.6)}
 /* cover */
-#cover{position:absolute;left:0;right:0;top:var(--ct);bottom:var(--cb);cursor:pointer;z-index:20;overflow:hidden;touch-action:none;background:#1a0d08 url(porch_blur.jpg?v=3) center/cover}
+/* the cover uses the whole screen, whatever its shape: more roof and sky above, more yard below, more wall at the sides */
+#cover{position:fixed;inset:0;container-type:inline-size;cursor:pointer;z-index:20;overflow:hidden;touch-action:none;background:#1a0d08 url(porch_blur.jpg?v=3) center/cover}
 #cover.ready,#cover.open{background:none}#cover.open{pointer-events:none}#cover.gone{visibility:hidden}
 /* the whole porch (door, lights, snow, the walk inside) is drawn on this one screen-sized canvas: enlarging it as page layers overloaded iPads */
 #cvScene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -126,6 +127,7 @@ select.btn option{background:#2a0e14;color:#f6e7c6}
 </head>
 <body>
 <div id="bgRoom"></div><div id="bgCover"></div>
+<div id="cover" role="button" aria-label="Open the card"><canvas id="cvScene"></canvas><div id="tap"><span class="ring"></span>Tap anywhere to come in</div></div>
 <div id="wrap">
   <div id="stage">
     <div id="inner" class="dim">
@@ -139,7 +141,6 @@ select.btn option{background:#2a0e14;color:#f6e7c6}
       <div id="fam" class="layer pop"><div class="look on" data-l="none"></div><div class="look" data-l="santa"></div><div class="look" data-l="elf"></div><div class="look" data-l="antlers"></div><div id="hats"></div></div>
       <div id="greeting"><div class="l1"><span class="w">Merry Christmas</span></div><div class="l2"><span class="w">and a Happy New Year</span></div><i id="nib"></i></div>
     </div>
-    <div id="cover" role="button" aria-label="Open the card"><canvas id="cvScene"></canvas><div id="tap"><span class="ring"></span>Tap anywhere to come in</div></div>
   </div>
   <div id="controls">
     <button class="btn" id="replayBtn">&#8635; Replay</button>
@@ -563,7 +564,9 @@ const WREATH=(()=>{const a=[];for(let i=0;i<60;i++){const an=(i+rnd(i,21)*.8)/60
 const FLAKES=Array.from({length:90},(_,i)=>({x:rnd(i,31),y:rnd(i,32),v:.022+.04*rnd(i,33),s:.8+2.4*Math.pow(rnd(i,34),2),d:rnd(i,35)*6.283,a:.35+.5*rnd(i,36)}));
 const PORCH=[[240.0,740.7],[954.3,116.0],[319.2,296.3],[366.3,670.6],[565.0,159.6],[625.8,189.5],[1739.7,784.3],[1595.0,647.7],[1591.6,307.8],[1573.2,691.3],[421.4,754.4],[1164.4,149.3],[597.1,179.1],[454.7,194.1],[318.1,523.6],[924.4,106.8],[252.6,658.0],[1487.1,194.1],[298.6,633.9],[999.0,118.3],[365.2,721.1],[591.4,147.0],[358.3,571.9],[697.0,180.3],[1251.7,107.9],[1356.2,161.9],[1628.3,760.2],[325.0,333.0],[477.7,784.3],[277.9,759.0],[1440.0,769.4],[1614.5,554.6],[977.2,81.5],[733.8,157.3],[1140.3,122.9],[260.7,631.6],[1562.9,299.7],[1500.9,618.9],[1130.0,87.3],[1327.5,148.1],[221.6,779.7],[1098.9,104.5],[1649.0,662.6],[392.7,681.0],[1233.3,191.8],[190.6,712.0],[1449.2,194.1],[390.4,745.3],[1537.6,692.4],[1535.3,662.6],[1580.1,587.9],[313.5,706.2],[350.2,629.3],[467.4,746.4],[375.5,643.1],[423.7,663.7],[330.7,606.3],[1565.2,508.7],[378.9,547.8],[867.0,135.5],[1303.3,203.3],[1598.5,708.5],[677.5,151.6],[912.9,58.6],[1700.7,721.1],[1040.4,135.5],[1622.6,232.0],[846.3,99.9],[441.0,612.1],[300.9,472.0],[353.7,213.6],[756.7,118.3],[818.8,80.4],[133.2,774.0],[1159.8,80.4],[663.7,211.3],[1417.0,175.7],[334.2,441.0],[1668.5,731.5],[1180.5,126.3],[1467.6,764.8],[351.4,522.5],[326.1,651.1],[1676.6,683.3],[1655.9,780.9],[1684.6,629.3],[1570.9,221.6],[491.5,203.3],[222.8,650.0],[1646.7,535.1],[850.9,57.4],[408.8,722.3],[1543.3,760.2],[1015.1,70.0],[1592.7,274.4],[1095.5,76.9],[382.4,248.0],[1066.8,41.3],[260.7,563.8],[165.4,792.3],[1529.6,616.7],[1505.5,228.5],[1483.6,706.2],[248.0,685.6],[1596.2,498.4],[1544.5,566.1],[273.3,589.1],[1627.2,591.4],[945.1,47.1],[569.6,128.6],[1358.5,198.7],[1537.6,722.3],[1286.1,181.4],[1045.0,64.3],[164.2,743.0],[1475.6,666.0],[1544.5,532.8],[329.6,368.6],[199.8,669.5],[1511.2,173.4],[1422.8,207.8],[615.5,218.2],[1676.6,586.8],[810.7,47.1],[252.6,783.2],[562.7,205.6],[213.6,732.6],[1079.4,129.8],[1559.4,263.0],[328.4,496.1],[1234.4,149.3],[879.6,106.8],[453.6,163.1],[320.4,220.5],[1467.6,730.3],[1295.3,140.1],[290.5,517.9],[1435.4,689.0],[1575.5,459.3],[516.7,787.8],[1581.2,375.5],[1614.5,364.0],[770.5,152.7],[1444.6,159.6],[497.2,764.8],[1719.0,754.4],[311.2,410.0],[536.3,148.1],[503.0,168.8],[1550.2,183.7]].map(([x,y],i)=>({x,y,ph:rnd(i,41)*6.283,sp:.7+rnd(i,42)*1.3,s:.7+.5*rnd(i,43)})); // the garland and tree lights in the porch picture
 const CALM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const porchImg=new Image(), doorImg=new Image();porchImg.src="porch.webp?v=3";doorImg.src="door.webp?v=2";
+const porchImg=new Image(), doorImg=new Image();porchImg.src="porch.webp?v=3";
+const roofImg=new Image(), yardImg=new Image();roofImg.src="porch_top.jpg?v=1";yardImg.src="porch_yard.jpg?v=1";   // what lies above and below the porch picture
+const ready=i=>i.complete&&i.naturalWidth>0;doorImg.src="door.webp?v=2";
 const doorCv=document.createElement("canvas");   // the door with its wreath lights, before it is swung
 const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
 let openAt=0, lastCover=0;
@@ -583,11 +586,11 @@ function drawCover(now){const c=$("cvScene");
   if(!introOn&&!opened&&now-lastCover<30)return;lastCover=now;
   const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;const sc=Math.min(DPR,Math.sqrt(2300000/(W*H))),w=Math.round(W*sc),h=Math.round(H*sc);
   if(c.width!==w||c.height!==h){c.width=w;c.height=h;}cover.classList.add("ready");
-  const x=c.getContext("2d"),k=h/1080,gt=coverT<0?0:(now-coverT)/1000,warm=opened?1:clamp(gt/1.2),s=now/1000;
+  const x=c.getContext("2d"),k=Math.min(w/1920,h/1080),oy=(h-1080*k)/2,gt=coverT<0?0:(now-coverT)/1000,warm=opened?1:clamp(gt/1.2),s=now/1000;
   const p=ot<0?0:ease(clamp(ot/2)), z=ot<1.1?1:Math.exp(Math.log(6.4)*ease(clamp((ot-1.1)/2.4)));   // door, and walking in
   c.style.opacity=ot<2.7?1:1-clamp((ot-2.7)/.8);
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation="source-over";x.clearRect(0,0,w,h);
-  x.setTransform(k*z,0,0,k*z,w/2-960*k*z,.52*h*(1-z));       // from here on everything is in 1920x1080 picture units
+  x.setTransform(k*z,0,0,k*z,w/2-960*k*z,oy+561.6*k*(1-z));       // from here on everything is in 1920x1080 picture units
   if(p>0){const a=.5*(1-p);if(a>0){x.fillStyle="rgba(18,8,6,"+a.toFixed(3)+")";x.fillRect(DX,DY,DW,DH);}       // the doorway, dark at first
     for(const[x0,x1]of[[DX,DX+34],[DX+DW,DX+DW-34]]){const g=x.createLinearGradient(x0,0,x1,0);g.addColorStop(0,"rgba(0,0,0,.5)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(Math.min(x0,x1),DY,34,DH);}}
   drawDoor(gt,p,k*Math.min(z,2));
@@ -595,16 +598,21 @@ function drawCover(now){const c=$("cvScene");
   else{const N=80,th=p*82*Math.PI/180,cs=Math.cos(th),sn=Math.sin(th),D=2250,ex=1114,ey=540,at=u=>{const m=D/(D+u*DW*sn);return[ex+(DX+u*DW*cs-ex)*m,ey+(DY-ey)*m,DH*m];};
     for(let i=0;i<N;i++){const a=at(i/N),b=at((i+1)/N),m=at((i+.5)/N);x.drawImage(doorCv,i/N*doorCv.width,0,doorCv.width/N,doorCv.height,a[0],m[1],b[0]-a[0]+.7,m[2]);}}
   x.drawImage(porchImg,0,0,1920,1080);
+  const above=oy/k, over=Math.min(1570,above+4);
+  if(above>.5&&z<3){                                          // taller screens: roof and sky above, the snowy yard below
+    if(above+4>1570){x.fillStyle="#0d162e";x.fillRect(0,-above-2,1920,above-1560);x.fillStyle="#5a5f7d";x.fillRect(0,2646,1920,above-1560);}
+    if(ready(roofImg)){const f=roofImg.naturalWidth/1920;x.drawImage(roofImg,0,(1570-over)*f,1920*f,over*f,0,.6-over,1920,over);}
+    if(ready(yardImg)){const f=yardImg.naturalWidth/1920;x.drawImage(yardImg,0,0,1920*f,over*f,0,1079.4,1920,over);}}
   if(w/k>1921&&z<1.4){for(const m of[0,3840]){x.save();x.translate(m,0);x.scale(-1,1);x.drawImage(porchImg,0,0,1920,1080);x.restore();}}   // wide phones: the wall carries on, mirrored
-  if(warm<1){x.fillStyle="rgba(4,3,10,"+(.42*(1-warm)).toFixed(3)+")";x.fillRect(-1920,0,5760,1080);}         // night, until the card is tapped
+  if(warm<1){x.fillStyle="rgba(4,3,10,"+(.12*(1-warm)).toFixed(3)+")";x.fillRect(-1920,-above-2,5760,1084+2*above);}         // night, until the card is tapped
   x.globalCompositeOperation="lighter";
   const LAMP=[[0,"rgba(255,226,170,.62)"],[.08,"rgba(255,185,95,.30)"],[.3,"rgba(255,150,56,.13)"],[.65,"rgba(255,130,40,.04)"],[1,"rgba(255,130,40,0)"]], PANE=[[0,"rgba(255,180,80,.26)"],[1,"rgba(255,170,70,0)"]];
   if(warm>0){for(const lx of[640,1281])glow(x,lx,367,430,430,LAMP,warm);for(const lx of[334,1593])glow(x,lx,432,250,280,PANE,warm);}
   if(p>0)glow(x,960,918,384,150,[[0,"rgba(255,190,110,.5)"],[1,"rgba(255,180,100,0)"]],p);
-  const gl=coverT<0?.22:Math.min(1,.22+Math.max(0,gt-.2)*.8);
+  const gl=coverT<0?.5:Math.min(1,.5+Math.max(0,gt-.2)*.6);
   for(const b of PORCH){const f=Math.pow(.5+.5*Math.sin(s*b.sp*2+b.ph),2),r=(9+15*f)*b.s;x.globalAlpha=gl*(.25+.75*f);x.drawImage(SPR_GOLD,b.x-r,b.y-r,r*2,r*2);}
   x.globalCompositeOperation="source-over";
-  if(!CALM){const fw=Math.max(1920,w/k),fx=960-fw/2;x.fillStyle="#fff";for(const f of FLAKES){const y=((f.y+s*f.v)%1.05)*1080,px=fx+(f.x+.012*Math.sin(s*.7+f.d))*fw;x.globalAlpha=f.a;x.beginPath();x.arc(px,y,Math.max(.8/k,f.s*1.3),0,6.283);x.fill();}}
+  if(!CALM){const fw=Math.max(1920,w/k),fx=960-fw/2;x.fillStyle="#fff";for(const f of FLAKES){const y=((f.y+s*f.v)%1.05)*(1080+2*above)-above,px=fx+(f.x+.012*Math.sin(s*.7+f.d))*fw;x.globalAlpha=f.a;x.beginPath();x.arc(px,y,Math.max(.8/k,f.s*1.3),0,6.283);x.fill();}}
   x.globalAlpha=1;}
 document.addEventListener("pointerup",anyTap);document.addEventListener("touchend",anyTap,{passive:true});document.addEventListener("click",anyTap);
 // full screen (phones): hides the browser bars so the card uses the whole landscape height
