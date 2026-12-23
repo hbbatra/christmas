@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="back.jpg?v=1" as="image">
-<link rel="preload" href="us.webp?v=c" as="image">
+<link rel="preload" href="us.webp?v=e" as="image">
 <style>
 @font-face{font-family:"Great Vibes";src:url("fonts/GreatVibes.woff2") format("woff2");font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -44,7 +44,7 @@ body:not(.opened):not(.near) #inner{visibility:hidden} /* the room is not drawn 
 body:not(.flying) #sky{display:none} /* Santa's sky is only there while he flies */
 /* one full picture per look; only the hats and the hair they press down differ between them */
 .look{position:absolute;inset:0;background-size:100% 100%;opacity:0;pointer-events:none}.look.on{opacity:1}
-.look[data-l=none]{background-image:url(us.webp?v=c)}.look img{position:absolute;inset:0;width:100%;height:100%}
+.look[data-l=none]{background-image:url(us.webp?v=e)}.look img{position:absolute;inset:0;width:100%;height:100%}
 #hats{position:absolute;inset:0;pointer-events:none}
 #hats img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:translateY(-7%)}
 #hats.up img{transition:transform .7s cubic-bezier(.4,0,.7,1),opacity .35s ease}#hats.on img{opacity:1;transform:none}
@@ -315,7 +315,7 @@ let lookId=0;
 function renderHats(){const m=LOOKS[hatMode],id=++lookId;lookT.forEach(clearTimeout);lookT=[];$("hatsBtn").textContent="Hats: "+LOOKNAME[m];
   hatsEl.className="";hatsEl.innerHTML="";showLook("none");
   if(m==="none")return;
-  Promise.all([loadPic("hats/"+m+"_on.webp"),loadPic("us_"+m+".webp?v=c")]).then(([hat,pic])=>{if(id!==lookId)return;
+  Promise.all([loadPic("hats/"+m+"_on.webp"),loadPic("us_"+m+".webp?v=e")]).then(([hat,pic])=>{if(id!==lookId)return;
     hatsEl.replaceChildren(hat);void hatsEl.offsetWidth;hatsEl.classList.add("up");requestAnimationFrame(()=>hatsEl.classList.add("on"));
     lookT.push(setTimeout(()=>showLook(m,pic),690),setTimeout(()=>{hatsEl.className="";hatsEl.innerHTML="";},780));});}
 $("hatsBtn").onclick=()=>{hatMode=(hatMode+1)%LOOKS.length;renderHats();};
